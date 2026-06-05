@@ -12,9 +12,9 @@
 
 ### 项目链接
 
-* [[GitHub 仓库](https://github.com/seakee/CPA-Manager-Plus)](https://github.com/seakee/CPA-Manager-Plus)
-* [[Issues](https://github.com/seakee/CPA-Manager-Plus/issues)](https://github.com/seakee/CPA-Manager-Plus/issues)
-* [[Releases](https://github.com/seakee/CPA-Manager-Plus/releases)](https://github.com/seakee/CPA-Manager-Plus/releases)
+* [GitHub 仓库](https://github.com/seakee/CPA-Manager-Plus)
+* [Issues](https://github.com/seakee/CPA-Manager-Plus/issues)
+* [Releases](https://github.com/seakee/CPA-Manager-Plus/releases)
 
 ---
 
@@ -30,6 +30,6 @@
 
 ### Project Links
 
-* [[GitHub Repository](https://github.com/seakee/CPA-Manager-Plus)](https://github.com/seakee/CPA-Manager-Plus)
-* [[Issues](https://github.com/seakee/CPA-Manager-Plus/issues)](https://github.com/seakee/CPA-Manager-Plus/issues)
-* [[Releases](https://github.com/seakee/CPA-Manager-Plus/releases)](https://github.com/seakee/CPA-Manager-Plus/releases)
+* [GitHub Repository](https://github.com/seakee/CPA-Manager-Plus)
+* [Issues](https://github.com/seakee/CPA-Manager-Plus/issues)
+* [Releases](https://github.com/seakee/CPA-Manager-Plus/releases)
