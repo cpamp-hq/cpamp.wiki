@@ -8,7 +8,7 @@
 
 ### 部署与反代
 
-* [用同一个域名反代 CPA 与 CPA Manager Plus](Reverse-Proxy-CPA-and-CPA-Manager-Plus-with-the-Same-Domain)
+* [用同一个域名反代 CPA 与 CPA Manager Plus](Reverse-Proxy-CPA-and-CPA-Manager-Plus-with-the-Same-Domain-Chinese)
 
 ### 项目链接
 
