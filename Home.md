@@ -19,11 +19,11 @@ CPA Manager Plus，简称 **CPAMP**，是面向 CPA / CLI Proxy API 的管理面
 
 ### 部署与反代
 
-* [用同一个域名反代 CPA 与 CPA Manager Plus](Reverse-Proxy-CPA-and-CPA-Manager-Plus-with-the-Same-Domain)
+* [用同一个域名反代 CPA 与 CPA Manager Plus](Reverse-Proxy-CPA-and-CPA-Manager-Plus-with-the-Same-Domain-Chinese)
 
 ### 常见场景
 
-* 如果你想用同一个域名同时访问 CPAMP 面板和 CPA API，请阅读：[同域名反代文档](Reverse-Proxy-CPA-and-CPA-Manager-Plus-with-the-Same-Domain)
+* 如果你想用同一个域名同时访问 CPAMP 面板和 CPA API，请阅读：[同域名反代文档](Reverse-Proxy-CPA-and-CPA-Manager-Plus-with-the-Same-Domain-Chinese)
 * 如果你遇到请求监控没有数据，请优先检查 CPA 版本、usage queue、Management API 和 CPAMP 配置
 * 如果你无法连接 CPA，请检查 CPA URL、CPA Management Key、Docker network 和 `remote-management.allow-remote`
 
