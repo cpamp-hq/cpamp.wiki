@@ -20,10 +20,11 @@ Browser
         ├── /management.html       -> CPA Manager Plus :18317
         ├── /usage-service/*       -> CPA Manager Plus :18317
         ├── /v0/management/*       -> CPA Manager Plus :18317
-        │                              ├── CPAMP 自己处理 usage / model-prices / aliases 等接口
+        │                              ├── CPAMP 自己处理 usage / model-prices / aliases /
+        │                              │   dashboard / monitoring / codex-inspection 等接口
         │                              └── 其他管理接口由 CPAMP 继续代理到 CPA
         └── /v1/*、/backend-api/*   -> CPA :8317
-````
+```
 
 也就是说：
 
@@ -181,7 +182,8 @@ server {
     location ^~ /usage-service/ { proxy_pass http://cpamp; }
 
     # /v0/management/* 先进入 CPAMP：
-    # - usage / model-prices / api-key-aliases / import-export 等由 CPAMP 自己处理
+    # - usage / model-prices / api-key-aliases / dashboard / monitoring /
+    #   codex-inspection / import-export 等由 CPAMP 自己处理
     # - 其他 CPA 管理接口由 CPAMP 使用服务端保存的 CPA Management Key 继续代理到 CPA
     #
     # 注意：不要只配置 location = /v0/management

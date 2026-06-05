@@ -20,10 +20,11 @@ Browser
         ├── /management.html       -> CPA Manager Plus :18317
         ├── /usage-service/*       -> CPA Manager Plus :18317
         ├── /v0/management/*       -> CPA Manager Plus :18317
-        │                              ├── CPAMP handles usage / model-prices / aliases itself
+        │                              ├── CPAMP handles usage / model-prices / aliases / dashboard
+        │                              │   / monitoring / codex-inspection itself
         │                              └── Other management APIs are proxied by CPAMP to CPA
         └── /v1/*, /backend-api/*   -> CPA :8317
-````
+```
 
 In other words:
 
@@ -181,7 +182,8 @@ server {
     location ^~ /usage-service/ { proxy_pass http://cpamp; }
 
     # /v0/management/* goes to CPAMP first:
-    # - usage / model-prices / api-key-aliases / import-export are handled by CPAMP
+    # - usage / model-prices / api-key-aliases / dashboard / monitoring /
+    #   codex-inspection / import-export are handled by CPAMP
     # - other CPA management APIs are proxied by CPAMP to CPA using the saved CPA Management Key
     #
     # Do not only configure location = /v0/management
