@@ -1,14 +1,34 @@
 # CPA Manager Plus Wiki
 
-## 快速开始 / Getting Started
+## 中文目录
 
-* [项目主页 / Home](Home)
+### 快速开始
 
-## 部署与反代 / Deployment & Reverse Proxy
+* [首页](Home)
 
-* [同域名反代 CPA 与 CPAMP / Reverse Proxy CPA and CPAMP with the Same Domain](Reverse-Proxy-CPA-and-CPA-Manager-Plus-with-the-Same-Domain)
+### 部署与反代
 
-## 项目链接 / Project Links
+* [用同一个域名反代 CPA 与 CPA Manager Plus](Reverse-Proxy-CPA-and-CPA-Manager-Plus-with-the-Same-Domain)
+
+### 项目链接
+
+* [[GitHub 仓库](https://github.com/seakee/CPA-Manager-Plus)](https://github.com/seakee/CPA-Manager-Plus)
+* [[Issues](https://github.com/seakee/CPA-Manager-Plus/issues)](https://github.com/seakee/CPA-Manager-Plus/issues)
+* [[Releases](https://github.com/seakee/CPA-Manager-Plus/releases)](https://github.com/seakee/CPA-Manager-Plus/releases)
+
+---
+
+## English Directory
+
+### Getting Started
+
+* [Home](Home)
+
+### Deployment & Reverse Proxy
+
+* [Reverse Proxy CPA and CPA Manager Plus with the Same Domain](Reverse-Proxy-CPA-and-CPA-Manager-Plus-with-the-Same-Domain)
+
+### Project Links
 
 * [[GitHub Repository](https://github.com/seakee/CPA-Manager-Plus)](https://github.com/seakee/CPA-Manager-Plus)
 * [[Issues](https://github.com/seakee/CPA-Manager-Plus/issues)](https://github.com/seakee/CPA-Manager-Plus/issues)
