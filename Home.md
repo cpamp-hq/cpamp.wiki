@@ -13,9 +13,9 @@ CPA Manager Plus，简称 **CPAMP**，是面向 CPA / CLI Proxy API 的管理面
 
 ### 快速开始
 
-* [[项目主页](https://github.com/seakee/CPA-Manager-Plus)](https://github.com/seakee/CPA-Manager-Plus)
-* [[Releases](https://github.com/seakee/CPA-Manager-Plus/releases)](https://github.com/seakee/CPA-Manager-Plus/releases)
-* [[Issues](https://github.com/seakee/CPA-Manager-Plus/issues)](https://github.com/seakee/CPA-Manager-Plus/issues)
+* [项目主页](https://github.com/seakee/CPA-Manager-Plus)
+* [Releases](https://github.com/seakee/CPA-Manager-Plus/releases)
+* [Issues](https://github.com/seakee/CPA-Manager-Plus/issues)
 
 ### 部署与反代
 
@@ -33,9 +33,9 @@ CPA Manager Plus，简称 **CPAMP**，是面向 CPA / CLI Proxy API 的管理面
 
 ### Getting Started
 
-* [[Project Repository](https://github.com/seakee/CPA-Manager-Plus)](https://github.com/seakee/CPA-Manager-Plus)
-* [[Releases](https://github.com/seakee/CPA-Manager-Plus/releases)](https://github.com/seakee/CPA-Manager-Plus/releases)
-* [[Issues](https://github.com/seakee/CPA-Manager-Plus/issues)](https://github.com/seakee/CPA-Manager-Plus/issues)
+* [Project Repository](https://github.com/seakee/CPA-Manager-Plus)
+* [Releases](https://github.com/seakee/CPA-Manager-Plus/releases)
+* [Issues](https://github.com/seakee/CPA-Manager-Plus/issues)
 
 ### Deployment & Reverse Proxy
 
@@ -51,6 +51,6 @@ CPA Manager Plus，简称 **CPAMP**，是面向 CPA / CLI Proxy API 的管理面
 
 ## Related Links
 
-* [[GitHub Repository](https://github.com/seakee/CPA-Manager-Plus)](https://github.com/seakee/CPA-Manager-Plus)
-* [[Issues](https://github.com/seakee/CPA-Manager-Plus/issues)](https://github.com/seakee/CPA-Manager-Plus/issues)
-* [[Releases](https://github.com/seakee/CPA-Manager-Plus/releases)](https://github.com/seakee/CPA-Manager-Plus/releases)
+* [GitHub Repository](https://github.com/seakee/CPA-Manager-Plus)
+* [Issues](https://github.com/seakee/CPA-Manager-Plus/issues)
+* [Releases](https://github.com/seakee/CPA-Manager-Plus/releases)
