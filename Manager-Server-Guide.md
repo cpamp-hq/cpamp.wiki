@@ -196,6 +196,7 @@ Saving CPAMP configuration does not rewrite the full CPA `config.yaml`.
 
 | Variable | Default | Description |
 | --- | --- | --- |
+| `CPA_MANAGER_CONFIG` | empty | Optional config file path. Native packages default to `config.json` next to the binary |
 | `HTTP_ADDR` | `0.0.0.0:18317` | Manager Server listen address |
 | `USAGE_DATA_DIR` | Docker: `/data`; native: `./data` | Base data directory |
 | `USAGE_DB_PATH` | Docker: `/data/usage.sqlite`; native: `./data/usage.sqlite` | SQLite database path |
@@ -208,11 +209,14 @@ Saving CPAMP configuration does not rewrite the full CPA `config.yaml`.
 | `CPA_MANAGEMENT_KEY` | empty | Optional environment-managed CPA Management Key |
 | `CPA_MANAGEMENT_KEY_FILE` | `/run/secrets/cpa_management_key` | Optional CPA Management Key file |
 | `USAGE_COLLECTOR_MODE` | `auto` | `auto`, `subscribe`, `http`, or `resp` |
+| `USAGE_RESP_QUEUE` | `usage` | RESP key argument; normally leave unchanged |
+| `USAGE_RESP_POP_SIDE` | `right` | `right` uses `RPOP`; `left` uses `LPOP` |
 | `USAGE_BATCH_SIZE` | `100` | Max records per batch |
 | `USAGE_POLL_INTERVAL_MS` | `500` | Idle poll interval |
 | `USAGE_QUERY_LIMIT` | `50000` | Max recent usage events |
 | `USAGE_CORS_ORIGINS` | `*` | CORS origins for compatibility endpoints |
 | `USAGE_RESP_TLS_SKIP_VERIFY` | `false` | Skip TLS verification for RESP connection |
+| `USAGE_QUOTA_COOLDOWN_ENABLED` | `false` | Enable the Codex usage-limit cooldown worker |
 | `PANEL_PATH` | empty | Optional custom `management.html` |
 
 Startup precedence:
@@ -237,11 +241,13 @@ environment variables > config.json > defaults
 | `GET /v0/management/usage/export` | Export JSONL usage events |
 | `POST /v0/management/usage/import` | Import JSONL or compatible legacy snapshots |
 | `GET /v0/management/model-prices` | Model pricing |
+| `PUT /v0/management/model-prices` | Replace saved model pricing |
 | `POST /v0/management/model-prices/sync` | Price sync |
 | `GET /v0/management/api-key-aliases` | API key aliases |
 | `GET /v0/management/dashboard/*` | Dashboard data |
 | `GET /v0/management/monitoring/*` | Monitoring data |
 | `GET /v0/management/codex-inspection/*` | Server Codex inspection |
+| `GET /models`, `GET /v1/models` | Proxy model-list requests to CPA after setup |
 | `/v0/management/*` | Proxied to CPA unless handled by CPAMP |
 
 After setup, Manager Server management endpoints require:
@@ -271,6 +277,34 @@ Security notes:
 * If both `usage.sqlite` and `data.key` leak, the saved CPA Management Key can be decrypted.
 * If `data.key` is lost, the saved CPA Management Key cannot be recovered.
 * Request metadata may contain model names, endpoints, account labels, project snapshots, token usage, latency, and failure summaries.
+* Raw failure bodies stay local in SQLite. Normal APIs and JSONL exports expose sanitized summaries instead of raw diagnostic bodies.
+
+---
+
+## Codex Usage-Limit Cooldown
+
+The quota cooldown worker is disabled by default.
+
+Enable it only when you want Manager Server to temporarily disable Codex auth files after strict short-window usage-limit failures:
+
+```bash
+USAGE_QUOTA_COOLDOWN_ENABLED=true
+```
+
+The worker acts only when all of these are true:
+
+* provider is `codex`
+* HTTP status is `429`
+* structured error type is `usage_limit_reached`
+* the event includes `resets_at` or `resets_in_seconds`
+* the event includes an auth-file snapshot
+
+Safety boundaries:
+
+* Only CPAMP-owned cooldowns are auto-recovered.
+* Auth files that were already disabled before CPAMP acted are not re-enabled automatically.
+* Recovery re-reads current CPA auth files and verifies the auth file and auth index before enabling.
+* The worker does not expose raw request `fail_body` or `raw_json` through management APIs.
 
 ---
 

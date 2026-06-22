@@ -196,6 +196,7 @@ Manager Server 管理：
 
 | 变量 | 默认值 | 说明 |
 | --- | --- | --- |
+| `CPA_MANAGER_CONFIG` | 空 | 可选配置文件路径；原生包默认使用二进制旁边的 `config.json` |
 | `HTTP_ADDR` | `0.0.0.0:18317` | Manager Server 监听地址 |
 | `USAGE_DATA_DIR` | Docker: `/data`; native: `./data` | 数据目录 |
 | `USAGE_DB_PATH` | Docker: `/data/usage.sqlite`; native: `./data/usage.sqlite` | SQLite 路径 |
@@ -208,11 +209,14 @@ Manager Server 管理：
 | `CPA_MANAGEMENT_KEY` | 空 | 可选环境变量管理的 CPA Management Key |
 | `CPA_MANAGEMENT_KEY_FILE` | `/run/secrets/cpa_management_key` | 可选 CPA Management Key 文件 |
 | `USAGE_COLLECTOR_MODE` | `auto` | `auto`、`subscribe`、`http`、`resp` |
+| `USAGE_RESP_QUEUE` | `usage` | RESP key 参数，通常保持默认 |
+| `USAGE_RESP_POP_SIDE` | `right` | `right` 使用 `RPOP`；`left` 使用 `LPOP` |
 | `USAGE_BATCH_SIZE` | `100` | 单批最大记录数 |
 | `USAGE_POLL_INTERVAL_MS` | `500` | 空闲轮询间隔 |
 | `USAGE_QUERY_LIMIT` | `50000` | 最近 usage events 返回上限 |
 | `USAGE_CORS_ORIGINS` | `*` | 兼容接口 CORS origin |
 | `USAGE_RESP_TLS_SKIP_VERIFY` | `false` | RESP 跳过 TLS 校验 |
+| `USAGE_QUOTA_COOLDOWN_ENABLED` | `false` | 启用 Codex usage-limit cooldown worker |
 | `PANEL_PATH` | 空 | 使用自定义 `management.html` |
 
 启动优先级：
@@ -237,11 +241,13 @@ Manager Server 管理：
 | `GET /v0/management/usage/export` | 导出 JSONL usage events |
 | `POST /v0/management/usage/import` | 导入 JSONL 或兼容旧快照 |
 | `GET /v0/management/model-prices` | 模型价格 |
+| `PUT /v0/management/model-prices` | 替换保存的模型价格 |
 | `POST /v0/management/model-prices/sync` | 价格同步 |
 | `GET /v0/management/api-key-aliases` | API Key 别名 |
 | `GET /v0/management/dashboard/*` | Dashboard 数据 |
 | `GET /v0/management/monitoring/*` | Monitoring 数据 |
 | `GET /v0/management/codex-inspection/*` | 服务端 Codex 巡检 |
+| `GET /models`、`GET /v1/models` | setup 后反代模型列表请求到 CPA |
 | `/v0/management/*` | 未由 CPAMP 处理的路径代理到 CPA |
 
 setup 后，Manager Server 管理接口需要：
@@ -271,6 +277,34 @@ data.key
 * 同时泄露 `usage.sqlite` 和 `data.key` 时，保存的 CPA Management Key 可以被解密。
 * 如果 `data.key` 丢失，保存的 CPA Management Key 无法恢复。
 * 请求元数据可能包含模型名、endpoint、账号标签、project snapshot、token usage、latency 和失败摘要。
+* 原始失败正文只保存在本地 SQLite。普通 API 和 JSONL 导出只暴露脱敏摘要，不暴露原始诊断正文。
+
+---
+
+## Codex Usage-Limit Cooldown
+
+quota cooldown worker 默认关闭。
+
+仅当你希望 Manager Server 在严格的 Codex 短窗口 usage-limit 失败后临时禁用 auth file 时启用：
+
+```bash
+USAGE_QUOTA_COOLDOWN_ENABLED=true
+```
+
+worker 只在同时满足以下条件时动作：
+
+* provider 是 `codex`
+* HTTP 状态码是 `429`
+* 结构化错误类型是 `usage_limit_reached`
+* 事件包含 `resets_at` 或 `resets_in_seconds`
+* 事件包含 auth-file snapshot
+
+安全边界：
+
+* 只自动恢复 CPAMP 拥有的 cooldown。
+* CPAMP 操作前已经 disabled 的 auth file 不会被自动重新启用。
+* 恢复前会重新读取当前 CPA auth files，并校验 auth file 和 auth index。
+* worker 不会通过管理 API 暴露原始请求 `fail_body` 或 `raw_json`。
 
 ---
 

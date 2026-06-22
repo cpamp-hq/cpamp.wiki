@@ -72,6 +72,31 @@ cmp_admin_...
 
 ---
 
+## setup 默认 CPA 地址不符合环境
+
+setup 表单中的默认 CPA 地址可能来自前端构建配置。
+
+修复方式：
+
+```text
+1. 手动填写正确的 CPA 地址。
+2. 使用 VITE_DEFAULT_CPA_BASE_URL=<your-cpa-url> 重新构建面板。
+```
+
+Docker Desktop 访问宿主机 CPA 常用：
+
+```text
+http://host.docker.internal:8317
+```
+
+同一个 Compose 网络常用：
+
+```text
+http://cli-proxy-api:8317
+```
+
+---
+
 ## 到底应该填哪个 key？
 
 | 位置 | 使用的 key |
@@ -309,6 +334,24 @@ http://<cpamp-host>:18317/management.html
 ```
 
 监控、Dashboard、模型价格、API Key 别名、用量导入导出和服务端巡检都属于 Manager Server-hosted panel 功能。
+
+---
+
+## CPA 面板仍显示旧面板
+
+确认 CPA 配置指向本项目：
+
+```text
+remote-management.panel-repo = https://github.com/seakee/CPA-Manager-Plus
+```
+
+如果新面板仍未加载，清理 CPA 缓存的面板文件，然后重新载入或重启 CPA：
+
+```bash
+rm static/management.html
+```
+
+如果开启了 `Disable Panel Auto Updates`，CPA 只有在缓存文件不存在时才会重新下载面板。
 
 ---
 

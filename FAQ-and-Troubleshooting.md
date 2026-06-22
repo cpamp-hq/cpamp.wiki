@@ -72,6 +72,31 @@ If the admin key is lost, use [Reset Admin Key](Reset-Admin-Key).
 
 ---
 
+## Setup Shows The Wrong Default CPA URL
+
+The setup form can suggest a default CPA URL from the frontend build.
+
+Fix options:
+
+```text
+1. Enter the correct CPA URL manually.
+2. Rebuild the panel with VITE_DEFAULT_CPA_BASE_URL=<your-cpa-url>.
+```
+
+Docker Desktop host CPA commonly uses:
+
+```text
+http://host.docker.internal:8317
+```
+
+Same Compose network commonly uses:
+
+```text
+http://cli-proxy-api:8317
+```
+
+---
+
 ## Which Key Should I Use?
 
 | Place | Key |
@@ -309,6 +334,24 @@ http://<cpamp-host>:18317/management.html
 ```
 
 for monitoring, dashboard analytics, model prices, API key aliases, usage import/export, and server inspection.
+
+---
+
+## CPA Panel Still Shows An Old Panel
+
+Check that CPA configuration points at this project:
+
+```text
+remote-management.panel-repo = https://github.com/seakee/CPA-Manager-Plus
+```
+
+If the new panel still does not load, clear CPA's cached panel file and reload or restart CPA:
+
+```bash
+rm static/management.html
+```
+
+If `Disable Panel Auto Updates` is enabled, CPA only downloads the panel again when the cached file is missing.
 
 ---
 
